@@ -21,6 +21,11 @@
 <p>A doação é opcional, {% if app.donor_seals %}não libera nada do jogo (só um selo de agradecimento){% else %}não libera nada no app{% endif %} e é paga pela Google Play. Os dados de pagamento (como cartão ou outra forma de pagamento) ficam só com o Google, conforme a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>. O app recebe apenas a confirmação de que a compra foi concluída, sem dados pessoais.{% if app.donor_seals %} Para mostrar o selo, o app guarda no aparelho só a soma dos valores doados, junto com os dados citados acima (e no backup do Android, se estiver ligado).{% endif %}</p>
 {%- endif %}
 
+{%- if app.age_signals %}
+<h2>Faixa etária e doações</h2>
+<p>Em alguns países, como o Brasil, a Google Play informa ao app a faixa etária do usuário. O app usa essa informação só para esconder as doações de quem tem menos de 18 anos; o jogo continua completo e grátis para todos. O app guarda no aparelho apenas se a doação pode aparecer e a data da consulta, nunca a idade. Nada é enviado a nós nem a terceiros. Esse recurso é oferecido pelo Google, conforme a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>.</p>
+{%- endif %}
+
 {%- if app.currency_packs %}
 <h2>Pacotes de moedas e diamantes</h2>
 <p>Além da doação, o app oferece pacotes opcionais de moedas e diamantes pela Google Play, só para gastar na loja do personagem. O jogo continua gratuito, sem anúncios e com tudo liberado sem comprar. Os dados de pagamento ficam só com o Google, conforme a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a>. O app recebe apenas a confirmação de que a compra foi concluída e guarda no aparelho o saldo creditado, junto com os dados citados acima (e no backup do Android, se estiver ligado).</p>

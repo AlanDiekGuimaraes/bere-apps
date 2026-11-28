@@ -21,6 +21,11 @@
 <p>Donating is optional, {% if app.donor_seals %}unlocks nothing in the game (only a thank-you seal){% else %}unlocks nothing in the app{% endif %} and is paid through Google Play. Payment details (such as your card or other payment method) stay with Google, under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>. The app only receives confirmation that the purchase was completed, with no personal data.{% if app.donor_seals %} To show the seal, the app keeps on the device only the sum of the amounts donated, along with the data listed above (and in the Android backup, if it is on).{% endif %}</p>
 {%- endif %}
 
+{%- if app.age_signals %}
+<h2>Age range and donations</h2>
+<p>In some countries, such as Brazil, Google Play tells the app the user's age range. The app uses it only to hide donations from people under 18; the game stays complete and free for everyone. The app keeps on the device only whether donations may be shown and the date of the check, never the age. Nothing is sent to us or to third parties. This feature is provided by Google, under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>.</p>
+{%- endif %}
+
 {%- if app.currency_packs %}
 <h2>Coin and diamond packs</h2>
 <p>Besides donations, the app offers optional coin and diamond packs through Google Play, only to spend in the character shop. The game stays free, with no ads and everything unlocked without buying. Payment details stay with Google, under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>. The app only receives confirmation that the purchase was completed and keeps the credited balance on the device, along with the data listed above (and in the Android backup, if it is on).</p>
