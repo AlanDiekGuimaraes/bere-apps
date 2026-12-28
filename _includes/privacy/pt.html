@@ -2,9 +2,9 @@
 
 <h2>Resumo</h2>
 <ul>
-  <li>Não tem anúncios, não pede cadastro e não coleta dados pessoais.</li>
-  <li>Não usamos rastreamento, análise de uso nem identificadores de publicidade.</li>
-  <li>Não vendemos nem compartilhamos informações com ninguém.</li>
+  <li>{% if app.rewarded_ads %}Não pede cadastro, e nós não recebemos os seus dados: o progresso fica no aparelho.{% else %}Não tem anúncios, não pede cadastro e não coleta dados pessoais.{% endif %}</li>
+  <li>{% if app.rewarded_ads %}O único anúncio é o que você escolhe assistir para continuar uma partida. Ele é do Google, não personalizado, e para isso o Google recebe dados do aparelho, explicados abaixo.{% else %}Não usamos rastreamento, análise de uso nem identificadores de publicidade.{% endif %}</li>
+  <li>{% if app.rewarded_ads %}Não vendemos informações. Além dos serviços do Google citados nesta política, não compartilhamos dados com ninguém.{% else %}Não vendemos nem compartilhamos informações com ninguém.{% endif %}</li>
 </ul>
 
 <h2>O que fica guardado no aparelho</h2>
@@ -36,14 +36,28 @@
 <p>Se você aceitar, o app mostra no máximo {{ app.reminders.count }} lembretes quando você fica alguns dias sem jogar ({{ app.reminders.days.pt }}), no começo da noite, e depois fica em silêncio até você jogar de novo. Os lembretes são agendados e criados no próprio aparelho, não usam internet, servidor nem serviços de terceiros, e o texto usa só dados que já ficam no aparelho (como o seu recorde). Para isso o app guarda o dia da última jogada. Você pode desligar os lembretes em Opções ou nas configurações de notificação do Android.</p>
 {%- endif %}
 
+{%- if app.rewarded_ads %}
+<h2>Anúncios (opcionais)</h2>
+<p>No fim de uma partida do modo Clássico, você pode escolher assistir a um anúncio até o fim para continuar jogando. Não há nenhum outro anúncio no app, e recusar não tira nada do jogo.</p>
+<p>Os anúncios são fornecidos pelo Google AdMob. Para que um anúncio esteja pronto quando você quiser, ele é carregado enquanto você está no modo Clássico, antes da sua escolha. Nesse carregamento e na exibição, o SDK de anúncios do Google coleta e compartilha automaticamente:</p>
+<ul>
+  <li>endereço IP, que permite estimar a localização aproximada (o app não pede acesso à localização do aparelho);</li>
+  <li>interações, como abertura do app, toques e visualização do vídeo;</li>
+  <li>diagnósticos, como falhas, tempo de abertura e uso de energia;</li>
+  <li>identificadores do aparelho, como o ID de publicidade do Android e o ID do conjunto de apps.</li>
+</ul>
+<p>Esses dados são usados para publicidade, análise e prevenção de fraude, são enviados com criptografia e são tratados pelo Google, conforme a <a href="https://policies.google.com/privacy?hl=pt-BR">Política de Privacidade do Google</a> e a página <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">Como o Google usa informações de sites e apps parceiros</a>. Nós não recebemos esses dados; vemos apenas relatórios somados, sem identificar ninguém.</p>
+<p>Pedimos ao Google somente anúncios não personalizados e com classificação de conteúdo moderada. Anúncios não personalizados não usam o seu perfil de interesses, mas ainda podem usar os dados acima para exibição, limite de repetição, medição e segurança. {% if app.age_signals %}A faixa etária informada pela Google Play não é usada para anúncios. {% endif %}Onde a lei exige, o Google pede o seu consentimento antes, e você pode rever a escolha em Opções, Mais, Escolhas de anúncios. Você também pode redefinir ou apagar o ID de publicidade nas configurações do Android.</p>
+{%- endif %}
+
 <h2>Permissões e internet</h2>
-<p>O {{ app.name }} não pede acesso a câmera, fotos, contatos, localização nem microfone.{% if app.reminders %} A permissão de notificações só é pedida se você aceitar os lembretes.{% else %} Também não pede permissão de notificações.{% endif %} A vibração usa o recurso do próprio sistema.{% if app.cloud_save or app.donations or app.currency_packs %} A internet é usada apenas pelos serviços do Google citados acima; sem eles, o app funciona sem conexão.{% else %} O app funciona sem conexão.{% endif %}</p>
+<p>O {{ app.name }} não pede acesso a câmera, fotos, contatos, localização nem microfone.{% if app.reminders %} A permissão de notificações só é pedida se você aceitar os lembretes.{% else %} Também não pede permissão de notificações.{% endif %} A vibração usa o recurso do próprio sistema.{% if app.cloud_save or app.donations or app.currency_packs %} {% if app.rewarded_ads %}A internet é usada apenas pelos serviços do Google citados acima; sem conexão o jogo funciona, mas não há anúncio para continuar uma partida.{% else %}A internet é usada apenas pelos serviços do Google citados acima; sem eles, o app funciona sem conexão.{% endif %}{% else %} O app funciona sem conexão.{% endif %}</p>
 
 <h2>Sugestões por e-mail</h2>
 <p>Ao enviar uma sugestão, a mensagem abre no seu app de e-mail e só chega até nós se você decidir enviar. Nesse caso recebemos seu endereço de e-mail e a mensagem, usados apenas para responder. Você pode pedir a exclusão dessa conversa a qualquer momento.</p>
 
 <h2>Crianças</h2>
-<p>O app não coleta dados pessoais de ninguém, incluindo crianças.</p>
+<p>{% if app.rewarded_ads %}O app é destinado a pessoas de 13 anos ou mais e não é dirigido a crianças. Nós não coletamos dados pessoais; os dados tratados pelo Google nos anúncios estão descritos acima.{% else %}O app não coleta dados pessoais de ninguém, incluindo crianças.{% endif %}</p>
 
 <h2>Mudanças nesta política</h2>
 <p>Se esta política mudar, a nova versão será publicada nesta página com a data de atualização no topo.</p>
