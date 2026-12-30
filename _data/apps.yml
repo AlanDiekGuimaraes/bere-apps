@@ -35,7 +35,7 @@ grid-puzzle:
   name: "Pocket Brick: Grid Puzzle"
   store_name: "Pocket Brick: Grid Puzzle"
   package: com.pocketbrick.grid
-  updated: 2026-12-27
+  updated: 2026-12-30
   cloud_save: false
   donations: true
   donor_seals: true
