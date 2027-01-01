@@ -2,9 +2,9 @@
 
 <h2>Resumen</h2>
 <ul>
-  <li>{% if app.rewarded_ads %}No pide registro, y nosotros no recibimos tus datos: tu progreso queda en el dispositivo.{% else %}No tiene anuncios, no pide registro y no recopila datos personales.{% endif %}</li>
-  <li>{% if app.rewarded_ads %}El único anuncio es el que eliges ver para continuar una partida. Es de Google, no personalizado, y para ello Google recibe datos del dispositivo, explicados abajo.{% else %}No usamos rastreo, análisis de uso ni identificadores de publicidad.{% endif %}</li>
-  <li>{% if app.rewarded_ads %}No vendemos información. Aparte de los servicios de Google citados en esta política, no compartimos datos con nadie.{% else %}No vendemos ni compartimos información con nadie.{% endif %}</li>
+  <li>{% if app.rewarded_ads or app.ads %}No pide registro, y nosotros no recibimos tus datos: tu progreso queda en el dispositivo.{% else %}No tiene anuncios, no pide registro y no recopila datos personales.{% endif %}</li>
+  <li>{% if app.rewarded_ads %}El único anuncio es el que eliges ver para continuar una partida. Es de Google, no personalizado, y para ello Google recibe datos del dispositivo, explicados abajo.{% elsif app.ads %}La app muestra anuncios de Google, no personalizados, y para ello Google recibe datos del dispositivo, explicados abajo.{% else %}No usamos rastreo, análisis de uso ni identificadores de publicidad.{% endif %}</li>
+  <li>{% if app.rewarded_ads or app.ads %}No vendemos información. Aparte de los servicios de Google citados en esta política, no compartimos datos con nadie.{% else %}No vendemos ni compartimos información con nadie.{% endif %}</li>
 </ul>
 
 <h2>Lo que se guarda en el dispositivo</h2>
@@ -28,7 +28,7 @@
 
 {%- if app.currency_packs %}
 <h2>Paquetes de monedas y diamantes</h2>
-<p>Además de la donación, la app ofrece paquetes opcionales de monedas y diamantes por Google Play, solo para gastar en la tienda del personaje. El juego sigue gratis, sin anuncios y con todo desbloqueado sin comprar. Los datos de pago quedan solo con Google, según la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a>. La app solo recibe la confirmación de que la compra se completó y guarda en el dispositivo el saldo acreditado, junto con los datos citados arriba (y en la copia de seguridad de Android, si está activada).</p>
+<p>Además de la donación, la app ofrece paquetes opcionales de monedas y diamantes por Google Play, solo para gastar en la tienda del personaje. El juego sigue gratis{% if app.ads %} y con todo desbloqueado sin comprar{% else %}, sin anuncios y con todo desbloqueado sin comprar{% endif %}. Los datos de pago quedan solo con Google, según la <a href="https://policies.google.com/privacy?hl=es">Política de Privacidad de Google</a>. La app solo recibe la confirmación de que la compra se completó y guarda en el dispositivo el saldo acreditado, junto con los datos citados arriba (y en la copia de seguridad de Android, si está activada).</p>
 {%- endif %}
 
 {%- if app.reminders %}
@@ -36,10 +36,15 @@
 <p>Si los aceptas, la app muestra como máximo {{ app.reminders.count }} recordatorios cuando pasas algunos días sin jugar ({{ app.reminders.days.es }}), al comienzo de la noche, y después queda en silencio hasta que vuelvas a jugar. Los recordatorios se programan y se crean en el propio dispositivo, no usan internet, servidores ni servicios de terceros, y su texto solo usa datos que ya quedan en el dispositivo (como tu récord). Para ello la app guarda el día de tu última jugada. Puedes desactivarlos en Opciones o en los ajustes de notificaciones de Android.</p>
 {%- endif %}
 
-{%- if app.rewarded_ads %}
+{%- if app.rewarded_ads or app.ads %}
+{% if app.rewarded_ads %}
 <h2>Anuncios (opcionales)</h2>
 <p>Al final de una partida del modo Clásico, puedes elegir ver un anuncio hasta el final para seguir jugando. No hay ningún otro anuncio en la app, y rechazarlo no quita nada del juego.</p>
-<p>Los anuncios los ofrece Google AdMob. Para que un anuncio esté listo cuando lo quieras, se carga mientras estás en el modo Clásico, antes de tu elección. Al cargarlo y mostrarlo, el SDK de anuncios de Google recopila y comparte automáticamente:</p>
+{%- else %}
+<h2>Anuncios</h2>
+<p>La app muestra anuncios. No cambian lo que está desbloqueado en el juego.</p>
+{%- endif %}
+<p>Los anuncios los ofrece Google AdMob. {% if app.rewarded_ads %}Para que un anuncio esté listo cuando lo quieras, se carga mientras estás en el modo Clásico, antes de tu elección. Al cargarlo y mostrarlo{% else %}Al cargar y mostrar los anuncios{% endif %}, el SDK de anuncios de Google recopila y comparte automáticamente:</p>
 <ul>
   <li>la dirección IP, que permite estimar la ubicación aproximada (la app no pide acceso a la ubicación del dispositivo);</li>
   <li>interacciones, como la apertura de la app, los toques y la visualización del video;</li>
@@ -57,7 +62,7 @@
 <p>Al enviar una sugerencia, el mensaje se abre en tu app de correo y solo nos llega si decides enviarlo. En ese caso recibimos tu dirección de correo y el mensaje, usados solo para responder. Puedes pedir que borremos esa conversación cuando quieras.</p>
 
 <h2>Niños</h2>
-<p>{% if app.rewarded_ads %}La app está destinada a personas de 13 años o más y no se dirige a niños. Nosotros no recopilamos datos personales; los datos que trata Google en los anuncios se describen arriba.{% else %}La app no recopila datos personales de nadie, incluidos los niños.{% endif %}</p>
+<p>{% if app.rewarded_ads or app.ads %}La app está destinada a personas de 13 años o más y no se dirige a niños. Nosotros no recopilamos datos personales; los datos que trata Google en los anuncios se describen arriba.{% else %}La app no recopila datos personales de nadie, incluidos los niños.{% endif %}</p>
 
 <h2>Cambios en esta política</h2>
 <p>Si esta política cambia, la nueva versión se publicará en esta página con la fecha de actualización arriba.</p>

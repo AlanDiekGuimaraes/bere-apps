@@ -13,6 +13,8 @@
 #   reminders   only if the app has optional local "come back" reminders: count and days in each language
 #   rewarded_ads  only grid-puzzle: true if the app has the optional Google ad to continue a game; turn on
 #               only together with the version with ads on the Play Store
+#   ads         true if the app shows any other Google AdMob ads; turn on only together with the version with ads
+#               on the Play Store (without it the texts say the app has no ads)
 #   content     sentence about the app's own content, in each language
 
 pocket-brick:

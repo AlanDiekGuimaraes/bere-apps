@@ -2,9 +2,9 @@
 
 <h2>Summary</h2>
 <ul>
-  <li>{% if app.rewarded_ads %}No sign-up, and we do not receive your data: your progress stays on the device.{% else %}No ads, no sign-up and no personal data collected.{% endif %}</li>
-  <li>{% if app.rewarded_ads %}The only ad is the one you choose to watch to continue a game. It comes from Google, is not personalized, and for it Google receives device data, explained below.{% else %}We do not use tracking, usage analytics or advertising identifiers.{% endif %}</li>
-  <li>{% if app.rewarded_ads %}We do not sell information. Apart from the Google services named in this policy, we do not share data with anyone.{% else %}We do not sell or share information with anyone.{% endif %}</li>
+  <li>{% if app.rewarded_ads or app.ads %}No sign-up, and we do not receive your data: your progress stays on the device.{% else %}No ads, no sign-up and no personal data collected.{% endif %}</li>
+  <li>{% if app.rewarded_ads %}The only ad is the one you choose to watch to continue a game. It comes from Google, is not personalized, and for it Google receives device data, explained below.{% elsif app.ads %}The app shows ads from Google, which are not personalized, and for them Google receives device data, explained below.{% else %}We do not use tracking, usage analytics or advertising identifiers.{% endif %}</li>
+  <li>{% if app.rewarded_ads or app.ads %}We do not sell information. Apart from the Google services named in this policy, we do not share data with anyone.{% else %}We do not sell or share information with anyone.{% endif %}</li>
 </ul>
 
 <h2>What is stored on the device</h2>
@@ -28,7 +28,7 @@
 
 {%- if app.currency_packs %}
 <h2>Coin and diamond packs</h2>
-<p>Besides donations, the app offers optional coin and diamond packs through Google Play, only to spend in the character shop. The game stays free, with no ads and everything unlocked without buying. Payment details stay with Google, under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>. The app only receives confirmation that the purchase was completed and keeps the credited balance on the device, along with the data listed above (and in the Android backup, if it is on).</p>
+<p>Besides donations, the app offers optional coin and diamond packs through Google Play, only to spend in the character shop. The game stays free{% if app.ads %}, with everything unlocked without buying{% else %}, with no ads and everything unlocked without buying{% endif %}. Payment details stay with Google, under the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>. The app only receives confirmation that the purchase was completed and keeps the credited balance on the device, along with the data listed above (and in the Android backup, if it is on).</p>
 {%- endif %}
 
 {%- if app.reminders %}
@@ -36,10 +36,15 @@
 <p>If you accept them, the app shows at most {{ app.reminders.count }} reminders when you go a few days without playing ({{ app.reminders.days.en }}), in the early evening, and then stays silent until you play again. Reminders are scheduled and created on the device itself, use no internet, server or third-party service, and their text only uses data already kept on the device (such as your best score). For this the app keeps the day of your last move. You can turn reminders off in Options or in Android's notification settings.</p>
 {%- endif %}
 
-{%- if app.rewarded_ads %}
+{%- if app.rewarded_ads or app.ads %}
+{% if app.rewarded_ads %}
 <h2>Ads (optional)</h2>
 <p>At the end of a Classic game, you may choose to watch an ad to the end to keep playing. There are no other ads in the app, and declining takes nothing away from the game.</p>
-<p>Ads are provided by Google AdMob. So that an ad is ready when you want it, it is loaded while you are in Classic mode, before you choose. When loading and showing it, Google's ads SDK automatically collects and shares:</p>
+{%- else %}
+<h2>Ads</h2>
+<p>The app shows ads. They do not change what is unlocked in the game.</p>
+{%- endif %}
+<p>Ads are provided by Google AdMob. {% if app.rewarded_ads %}So that an ad is ready when you want it, it is loaded while you are in Classic mode, before you choose. When loading and showing it{% else %}When loading and showing ads{% endif %}, Google's ads SDK automatically collects and shares:</p>
 <ul>
   <li>the IP address, which allows an estimate of the approximate location (the app does not ask for access to the device's location);</li>
   <li>interactions, such as opening the app, taps and video views;</li>
@@ -57,7 +62,7 @@
 <p>When you send a suggestion, the message opens in your email app and only reaches us if you decide to send it. In that case we receive your email address and the message, used only to reply. You can ask us to delete that conversation at any time.</p>
 
 <h2>Children</h2>
-<p>{% if app.rewarded_ads %}The app is intended for people aged 13 or over and is not directed to children. We do not collect personal data; the data handled by Google for ads is described above.{% else %}The app does not collect personal data from anyone, including children.{% endif %}</p>
+<p>{% if app.rewarded_ads or app.ads %}The app is intended for people aged 13 or over and is not directed to children. We do not collect personal data; the data handled by Google for ads is described above.{% else %}The app does not collect personal data from anyone, including children.{% endif %}</p>
 
 <h2>Changes to this policy</h2>
 <p>If this policy changes, the new version will be published on this page with the update date at the top.</p>
