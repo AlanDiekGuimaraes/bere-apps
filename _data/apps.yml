@@ -28,9 +28,9 @@ pocket-brick:
   age_signals: true
   rewarded_ads: true
   stored:
-    pt: os recordes de cada jogo, a partida em andamento e suas escolhas em Opções
-    en: the high scores of each game, the game in progress and your choices in Options
-    es: los récords de cada juego, la partida en curso y tus elecciones en Opciones
+    pt: os recordes e a partida em andamento de cada jogo, o andamento do desafio do dia e suas escolhas em Opções
+    en: the high score and the game in progress of each game, the progress of the daily challenge and your choices in Options
+    es: los récords y la partida en curso de cada juego, el avance del desafío del día y tus elecciones en Opciones
   content:
     pt: Os jogos, desenhos e sons do Pocket Brick são originais.
     en: Pocket Brick's games, drawings and sounds are original.
