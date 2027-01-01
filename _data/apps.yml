@@ -20,7 +20,7 @@
 
 pocket-brick:
   name: Pocket Brick
-  store_name: "Pocket Brick: Jogos Retrô"
+  store_name: "Pocket Brick: Brick Game Retrô"
   package: com.pocketbrick.game
   updated: 2027-01-01
   cloud_save: true
