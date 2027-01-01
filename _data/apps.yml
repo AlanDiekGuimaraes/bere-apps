@@ -22,15 +22,21 @@ pocket-brick:
   name: Pocket Brick
   store_name: "Pocket Brick: Jogos Retrô"
   package: com.pocketbrick.game
-  updated: 2026-12-31
+  updated: 2027-01-01
   cloud_save: true
   donations: true
   age_signals: true
   rewarded_ads: true
+  reminders:
+    count: 3
+    days:
+      pt: depois de 2, 4 e 7 dias sem jogar
+      en: after 2, 4 and 7 days without playing
+      es: tras 2, 4 y 7 días sin jugar
   stored:
-    pt: os recordes e a partida em andamento de cada jogo, o andamento do desafio do dia e suas escolhas em Opções
-    en: the high score and the game in progress of each game, the progress of the daily challenge and your choices in Options
-    es: los récords y la partida en curso de cada juego, el avance del desafío del día y tus elecciones en Opciones
+    pt: os recordes e a partida em andamento de cada jogo, o andamento do desafio do dia, o dia da última partida e suas escolhas em Opções
+    en: the high score and the game in progress of each game, the progress of the daily challenge, the day of your last game and your choices in Options
+    es: los récords y la partida en curso de cada juego, el avance del desafío del día, el día de tu última partida y tus elecciones en Opciones
   content:
     pt: Os jogos, desenhos e sons do Pocket Brick são originais.
     en: Pocket Brick's games, drawings and sounds are original.
