@@ -11,7 +11,8 @@
 #   donor_seals true if donations earn a thank-you seal (the app keeps the sum donated on the device);
 #               turn on only when the version with seals is live on the Play Store
 #   reminders   only if the app has optional local "come back" reminders: count and days in each language
-#   rewarded_ads  only grid-puzzle: true if the app has the optional Google ad to continue a game; turn on
+#   classic_ads true if the ad to continue exists only in the Classic mode (Grid Puzzle)
+#   rewarded_ads  true if the app has the optional Google ad to continue a game; turn on
 #               only together with the version with ads on the Play Store
 #   ads         true if the app shows any other Google AdMob ads; turn on only together with the version with ads
 #               on the Play Store (without it the texts say the app has no ads)
@@ -21,13 +22,15 @@ pocket-brick:
   name: Pocket Brick
   store_name: "Pocket Brick: Jogos Retrô"
   package: com.pocketbrick.game
-  updated: 2026-10-03
+  updated: 2026-12-31
   cloud_save: true
   donations: true
+  age_signals: true
+  rewarded_ads: true
   stored:
-    pt: o recorde de cada jogo, a partida em andamento e suas escolhas em Opções
-    en: the high score of each game, the game in progress and your choices in Options
-    es: el récord de cada juego, la partida en curso y tus elecciones en Opciones
+    pt: os recordes de cada jogo, a partida em andamento e suas escolhas em Opções
+    en: the high scores of each game, the game in progress and your choices in Options
+    es: los récords de cada juego, la partida en curso y tus elecciones en Opciones
   content:
     pt: Os jogos, desenhos e sons do Pocket Brick são originais.
     en: Pocket Brick's games, drawings and sounds are original.
@@ -43,6 +46,7 @@ grid-puzzle:
   donor_seals: true
   age_signals: true
   rewarded_ads: true
+  classic_ads: true
   reminders:
     count: 3
     days:

@@ -39,12 +39,12 @@
 {%- if app.rewarded_ads or app.ads %}
 {% if app.rewarded_ads %}
 <h2>Anúncios (opcionais)</h2>
-<p>No fim de uma partida do modo Clássico, você pode escolher assistir a um anúncio até o fim para continuar jogando. Não há nenhum outro anúncio no app, e recusar não tira nada do jogo.</p>
+<p>No fim de uma {% if app.classic_ads %}partida do modo Clássico{% else %}partida{% endif %}, você pode escolher assistir a um anúncio até o fim para continuar jogando. Não há nenhum outro anúncio no app, e recusar não tira nada do jogo.</p>
 {%- else %}
 <h2>Anúncios</h2>
 <p>O app mostra anúncios. Eles não mudam o que está liberado no jogo.</p>
 {%- endif %}
-<p>Os anúncios são fornecidos pelo Google AdMob. {% if app.rewarded_ads %}Para que um anúncio esteja pronto quando você quiser, ele é carregado enquanto você está no modo Clássico, antes da sua escolha. Nesse carregamento e na exibição{% else %}Ao carregar e mostrar os anúncios{% endif %}, o SDK de anúncios do Google coleta e compartilha automaticamente:</p>
+<p>Os anúncios são fornecidos pelo Google AdMob. {% if app.rewarded_ads %}Para que um anúncio esteja pronto quando você quiser, ele é carregado {% if app.classic_ads %}enquanto você está no modo Clássico{% else %}enquanto o app está aberto{% endif %}, antes da sua escolha. Nesse carregamento e na exibição{% else %}Ao carregar e mostrar os anúncios{% endif %}, o SDK de anúncios do Google coleta e compartilha automaticamente:</p>
 <ul>
   <li>endereço IP, que permite estimar a localização aproximada (o app não pede acesso à localização do aparelho);</li>
   <li>interações, como abertura do app, toques e visualização do vídeo;</li>

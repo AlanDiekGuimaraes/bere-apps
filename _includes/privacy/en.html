@@ -39,12 +39,12 @@
 {%- if app.rewarded_ads or app.ads %}
 {% if app.rewarded_ads %}
 <h2>Ads (optional)</h2>
-<p>At the end of a Classic game, you may choose to watch an ad to the end to keep playing. There are no other ads in the app, and declining takes nothing away from the game.</p>
+<p>At the {% if app.classic_ads %}end of a Classic game{% else %}end of a game{% endif %}, you may choose to watch an ad to the end to keep playing. There are no other ads in the app, and declining takes nothing away from the game.</p>
 {%- else %}
 <h2>Ads</h2>
 <p>The app shows ads. They do not change what is unlocked in the game.</p>
 {%- endif %}
-<p>Ads are provided by Google AdMob. {% if app.rewarded_ads %}So that an ad is ready when you want it, it is loaded while you are in Classic mode, before you choose. When loading and showing it{% else %}When loading and showing ads{% endif %}, Google's ads SDK automatically collects and shares:</p>
+<p>Ads are provided by Google AdMob. {% if app.rewarded_ads %}So that an ad is ready when you want it, it is loaded {% if app.classic_ads %}while you are in Classic mode{% else %}while the app is open{% endif %}, before you choose. When loading and showing it{% else %}When loading and showing ads{% endif %}, Google's ads SDK automatically collects and shares:</p>
 <ul>
   <li>the IP address, which allows an estimate of the approximate location (the app does not ask for access to the device's location);</li>
   <li>interactions, such as opening the app, taps and video views;</li>
