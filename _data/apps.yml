@@ -91,3 +91,11 @@ mente-mirim:
     pt: Os jogos, desenhos e sons do Mente Mirim são originais. Feito para famílias, a partir de 4 anos.
     en: Mente Mirim's games, drawings and sounds are original. Made for families, from age 4.
     es: Los juegos, dibujos y sonidos de Mente Mirim son originales. Hecho para familias, a partir de 4 años.
+
+# Textos próprios, direto nas páginas da pasta do jogo (layout doc-proprio): é só para maiores de 18 anos e os
+# textos comuns não servem. Ao mudar o texto, atualizar a data aqui.
+lendas-do-giro:
+  name: Lendas do Giro
+  store_name: Lendas do Giro
+  package: com.bere.lendasdogiro
+  updated: 2027-01-02
